@@ -165,7 +165,8 @@ const CUSTOMERS = [
   { type:"بطاقة خصم طالب",          phone:"966536702634", card:"2502037727",       balance:2.48,    date:"17.11.2026", proof:"https://drive.google.com/drive/folders/1m0BsXkbZPu6nPIEW4QrW5HcLdPLPLQHj?usp=drive_link" },
   { type:"بطاقة خصم طالب",          phone:"966500542285", card:"2502046331",       balance:3.16,    date:"18.11.2026", proof:"https://drive.google.com/drive/folders/1G2g0DpMLGCrVi29vWlcsl0t3_BKRglUj?usp=drive_link" },
   { type:"اشتراك يومي",             phone:"966540469272", card:"2303197551",       balance:69.5,    date:"21.11.2026", proof:"https://drive.google.com/drive/folders/1WypdDHTfiyiU5oICvmHdW3JIhqeQIZYi?usp=drive_link" },
-
+  { type:"بطاقة خصم طالب",          phone:"966573969652", card:"2502037757",       balance:4.84,    date:"24.11.2026", proof:"https://drive.google.com/drive/folders/1FzicCa0XRl7foRMEi-iaODNHqVaWJfB4?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966531515412", card:"2502037759",       balance:4.52,    date:"28.11.2026", proof:"https://drive.google.com/drive/folders/19OawLoVkq-3kOFlfT_suHBr6SghBtW8I?usp=drive_link" },
 
 ];
 
