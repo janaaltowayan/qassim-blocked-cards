@@ -4,7 +4,6 @@
 */
 
 export const CUSTOMERS = [
-
   { type:"اشتراك شهري",             phone:"966549914480", card:"2303209461",       balance:1.05,    date:"18.07.2025", proof:"https://drive.google.com/drive/folders/1BZ2Dhw91CvMEvflahQ5A0l_nMA7dLFc2?usp=drive_link" },
   { type:"اشتراك أسبوعي",           phone:"966502885687", card:"9966001699096255", balance:3.10,    date:"30.06.2025", proof:"https://drive.google.com/drive/folders/1JThUCanrmRuMqpJw2lZgS19bEHML44g0?usp=drive_link" },
   { type:"اشتراك يومي",             phone:"966534134941", card:"9966001699077066", balance:0.45,    date:"18.06.2025", proof:"https://drive.google.com/drive/folders/1ASuPs6t_coeSNBTxL4il8bi1yvbGBxoN?usp=drive_link" },
@@ -160,6 +159,22 @@ export const CUSTOMERS = [
   { type:"اشتراك شهري",             phone:"966580545891", card:"9966001699125907", balance:6.90,    date:"05.11.2026", proof:"https://drive.google.com/drive/folders/1jI8sO3B_ZuxlVdmUyuxlbev-rbFiFD0o?usp=drive_link" },
   { type:"بطاقة خصم طالب",          phone:"966539442175", card:"2502046641",       balance:14.14,   date:"02.11.2026", proof:"https://drive.google.com/drive/folders/17BNG4oJQ5QoSR7mizJ55S_gBpXmpqWuM?usp=drive_link" },
   { type:"اشتراك أسبوعي",           phone:"966571027540", card:"9966001699128372", balance:10.55,   date:"01.11.2026", proof:"https://drive.google.com/drive/folders/1aX5F-kItZxF6Ril2neEqRCh8YmEB_Ab3?usp=drive_link" },
+  { type:"اشتراك يومي",             phone:"966544751083", card:"9966001699038869", balance:0,       date:"09.11.2026", proof:"https://drive.google.com/drive/folders/1yfviVr5RG8fk7AXdrnzirIutvrujThGU?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966536702634", card:"2502037727",       balance:2.48,    date:"17.11.2026", proof:"https://drive.google.com/drive/folders/1m0BsXkbZPu6nPIEW4QrW5HcLdPLPLQHj?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966500542285", card:"2502046331",       balance:3.16,    date:"18.11.2026", proof:"https://drive.google.com/drive/folders/1G2g0DpMLGCrVi29vWlcsl0t3_BKRglUj?usp=drive_link" },
+  { type:"اشتراك يومي",             phone:"966540469272", card:"2303197551",       balance:69.5,    date:"21.11.2026", proof:"https://drive.google.com/drive/folders/1WypdDHTfiyiU5oICvmHdW3JIhqeQIZYi?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966573969652", card:"2502037757",       balance:4.84,    date:"24.11.2026", proof:"https://drive.google.com/drive/folders/1FzicCa0XRl7foRMEi-iaODNHqVaWJfB4?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966531515412", card:"2502037759",       balance:4.52,    date:"28.11.2026", proof:"https://drive.google.com/drive/folders/19OawLoVkq-3kOFlfT_suHBr6SghBtW8I?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966501829449", card:"2502037886",       balance:0.83,    date:"06.12.2026", proof:"https://drive.google.com/drive/folders/1vUflqxkwpFCnTm4V7TGgRZ0actCi4p0F?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966573632032", card:"2502037729",       balance:1.40,    date:"06.12.2026", proof:"https://drive.google.com/drive/folders/15GZ6X5sGC9u1N5ISMBPyDqU80va0JES_?usp=drive_link" },
+  { type:"اشتراك أسبوعي",           phone:"966534114293", card:"9966001699133284", balance:0,       date:"08.12.2026", proof:"https://drive.google.com/drive/folders/1q0n7n6c6bPXfeFGRBl0Z3hmjtwolO7wF?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966545183641", card:"2502037673",       balance:4.27,    date:"04.12.2026", proof:"https://drive.google.com/drive/folders/1izpB7J57ecqyaFDkwO8LfcKyue_aUrl0?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966548980804", card:"2502037908",       balance:7.79,    date:"08.12.2026", proof:"https://drive.google.com/drive/folders/1SSSXUZH-kanuN1s39hne35fFDASs3azl?usp=drive_link" },
+  { type:"اشتراك يومي",             phone:"966559049768", card:"9966001699132671", balance:7.75,    date:"15.12.2026", proof:"https://drive.google.com/drive/folders/1WZg-6Oy8qIxR1hQSsUcc_qpA_tUZ9Evx?usp=drive_link" },
+  { type:"اشتراك يومي",             phone:"966559049428", card:"9966001699132674", balance:11.35,   date:"16.12.2026", proof:"https://drive.google.com/drive/folders/1ttGPno3TadUWxhxXqsbxjVBwK0DjffQu?usp=drive_link" },
+  { type:"بطاقة خصم طالب",          phone:"966542722138", card:"2502046732",       balance:4.04,    date:"14.12.2026", proof:"https://drive.google.com/drive/folders/1Moa_9RcWw-f4wGiQTIyNBN8kGE64T3Ul?usp=drive_link" },
+
+
 ];
 
 /* ============================================================
@@ -176,5 +191,15 @@ export const CUSTOMERS = [
    ============================================================ */
 
 export const RELEASED = [
+
+  { type:"اشتراك شهري",    phone:"966559755522", card:"9966001399023336" },
+  { type:"بطاقة خصم طالب", phone:"966535230987", card:"2502046522"       },
+  { type:"بطاقة خصم طالب", phone:"966537437908", card:"2502046539"       },
+  { type:"اشتراك يومي",    phone:"966503808684", card:"9966001699017113" },
+  { type:"بطاقة خصم طالب", phone:"966570505129", card:"2502036853"       },
+  { type:"بطاقة خصم طالب", phone:"966568614613", card:"2502046793"       },
+  { type:"اشتراك يومي",    phone:"966548603454", card:"9966001699123401" },
+  { type:"اشتراك شهري",    phone:"966552200084", card:"9966001699116714" },
+  { type:"بطاقة خصم طالب", phone:"966533607134", card:"2502046343"       }
 
 ];
