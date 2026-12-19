@@ -2,94 +2,135 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<title>منصة إدارة البطاقات المحظورة | حافلات القصيم</title>
+<meta name="claude:search" content="نموذج تفاعلي لمنصة إدارة البطاقات المحظورة في مشروع حافلات القصيم بشعاري سابتكو وحافلات القصيم. الدخول مطلوب لكل الصفحات: حساب موحد للمشاهدة بدون تعديل، وحساب مشرف يضيف ويعدّل ويحذف ويفك الحظر. ترتيب بالضغط على أعمدة الجدول وفلاتر وأوضاع فاتح وداكن وتصميم تركوازي وذهبي.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>قائمة البطاقات المحظورة | حافلات القصيم</title>
-  <link rel="icon" type="image/icon" href="assets/favicon.png">
-<meta name="description" content="عرض البطاقات المحظورة وتفاصيل العملاء والمخالفات وأدلتها لفريق خدمة العملاء.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{var t=localStorage.getItem('th');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 </head>
-
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
-<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol>
-<symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-<symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><path d="M7.5 7.5h.01"/></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
-<symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
-<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v3"/><path d="M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2Z"/><path d="M16 14h.01"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-<symbol id="i-hash" viewBox="0 0 24 24"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol>
-<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
-<symbol id="i-chev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
-<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
-<symbol id="i-searchx" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 8.5l5 5M13.5 8.5l-5 5"/></symbol>
-<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
-<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
-<symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-<symbol id="i-unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+<symbol id="unlock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+<symbol id="ticket" viewBox="0 0 24 24"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2M13 11v2M13 17v2"/></symbol>
+<symbol id="pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+<symbol id="out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+<symbol id="phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></symbol>
+<symbol id="card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h12v3"/><path d="M3 7v11a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2H5a2 2 0 0 1-2-2Z"/><path d="M16 14h.01"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="sx" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 8.5l5 5M13.5 8.5l-5 5"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4a4 4 0 0 1 0 8M22 21v-1a5 5 0 0 0-3-4.5"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="top" viewBox="0 0 24 24"><path d="M5 4h14M12 20V9M7 14l5-5 5 5"/></symbol>
+<symbol id="bot" viewBox="0 0 24 24"><path d="M5 20h14M12 4v11M7 10l5 5 5-5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></symbol>
+<symbol id="folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4ZM13.5 6.5l4 4"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+<symbol id="sn" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+<symbol id="su" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="sdn" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="calm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></symbol>
+<symbol id="calw" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M7 15h10"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="grad" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+<symbol id="elder" viewBox="0 0 24 24"><circle cx="10" cy="4.5" r="2"/><path d="M10 8v6l-2 7M10 14l3 3v4M7 10l3-2h2l2 3M17 10v11"/></symbol>
+<symbol id="access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 8v6h5l2 5M12 11h5M9 12.5a5 5 0 1 0 6 7"/></symbol>
 </defs></svg>
 
-<section class="banner">
-  <img class="ph" src="assets/hero.jpg" alt="" width="800" height="866">
-  <div class="wrap bn">
-    <header class="bar">
-      <div class="logos"><img class="sap" src="assets/logo-saptco.png" alt="سابتكو SAPTCO"><i></i><img class="qb" src="assets/logo-qassim.png" alt="حافلات القصيم"></div>
-    </header>
-    <div class="bn-in">
-      <span class="eyebrow"><svg class="i"><use href="#i-users"/></svg>مشروع حافلات القصيم</span>
-      <h1>منصة إدارة البطاقات المحظورة</h1>
-      <p>منصة مخصصة للعرض البطاقات المحظورة بسبب مخالفة سياسة الاشتراكات الخاصة بالنقل العام للمشروع القصيم</p>
-      <div class="stats">
-        <div class="stat"><span class="si"><svg class="i"><use href="#i-ban"/></svg></span><div><small>إجمالي المحظورين</small><b id="total"></b></div></div>
-        <div class="stat"><span class="si"><svg class="i"><use href="#i-ticket"/></svg></span><div><small>اشتراكات</small><b id="s1"></b></div></div>
-        <div class="stat"><span class="si"><svg class="i"><use href="#i-percent"/></svg></span><div><small>بطاقات الخصم</small><b id="s2"></b></div></div>
-        <div class="stat"><span class="si"><svg class="i"><use href="#i-clock"/></svg></span><div><small>أحدث استعمال</small><b id="last"></b></div></div>
-      </div>
-    </div>
+<!-- ADMIN LOGIN -->
+<section id="login">
+ <div class="ph"><img src="/assets/banner.jpg" alt=""></div>
+ <div class="lc">
+  <div class="lp"><img class="sap sl" src="/assets/logo-saptco.webp" alt="سابتكو SAPTCO"><img class="sap sd" src="/assets/logo-saptco-light.webp" alt="سابتكو SAPTCO"><i></i><img class="qb" src="/assets/logo-qassim.webp" alt="حافلات القصيم"></div>
+  <h1>تسجيل الدخول</h1><p class="s">أدخل اسم المستخدم وكلمة المرور للمتابعة.</p>
+  <div class="fld"><label for="un">اسم المستخدم</label><div class="inp" id="g1"><svg class="i"><use href="#user"/></svg><input id="un" dir="ltr" placeholder="Username" autocomplete="username" autocapitalize="none" spellcheck="false" autofocus></div></div>
+  <div class="fld"><label for="pw">كلمة المرور</label><div class="inp" id="g2"><svg class="i"><use href="#lock"/></svg><input id="pw" type="password" dir="ltr" placeholder="••••••••" autocomplete="current-password"><button class="eye" id="pweye" type="button" aria-label="إظهار كلمة المرور"><svg class="i"><use href="#eye"/></svg></button></div><div class="er" id="le"></div></div>
+  <button class="btn w100" id="lb" type="button"><span id="lt">دخول</span></button>
+  
+  
+ </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+ <section class="bnr">
+  <div class="ph"><img src="/assets/banner.jpg" alt=""></div>
+  <div class="w">
+   <div class="bt"><div class="lp"><img class="sap" src="/assets/logo-saptco-light.webp" alt="سابتكو SAPTCO"><i></i><img class="qb" src="/assets/logo-qassim-white.webp" alt="حافلات القصيم"></div>
+    <div class="bt2">
+     <nav class="pgsw" id="pgsw" aria-label="الصفحات"><button type="button" data-v="list" class="on"><svg class="i"><use href="#card"/></svg>القائمة</button><button type="button" data-v="dash"><svg class="i"><use href="#chart"/></svg>لوحة المؤشرات</button></nav>
+     <span class="role v" id="role"><i></i><span id="rt">وضع المشاهدة</span></span>
+     
+     <button class="gb" id="addb" type="button" data-a><svg class="i"><use href="#plus"/></svg><span>إضافة عميل</span></button>
+     <button class="gb sq" id="thm" type="button" aria-label="تبديل الوضع"></button>
+     <button class="gb sq" id="lgo" type="button" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg class="i"><use href="#out"/></svg></button>
+    </div></div>
+   <div class="hero"><div class="hl"><span class="eb"><svg class="i"><use href="#users"/></svg>مشروع حافلات القصيم</span><h1>منصة إدارة البطاقات المحظورة</h1>
+   <p class="d">منصة مخصصة لعرض البطاقات المحظورة بسبب مخالفة سياسة الاشتراكات الخاصة بالنقل العام لمشروع القصيم</p></div>
+   <div class="st">
+    <button class="stat" data-f="all" type="button"><div class="ic"><svg class="i"><use href="#ban"/></svg></div><div><small>إجمالي المحظورين</small><b id="s0">0</b></div></button>
+    <button class="stat" data-f="sub" type="button"><div class="ic"><svg class="i"><use href="#ticket"/></svg></div><div><small>اشتراكات</small><b id="s1">0</b></div></button>
+    <button class="stat" data-f="disc" type="button"><div class="ic"><svg class="i"><use href="#pct"/></svg></div><div><small>بطاقات الخصم</small><b id="s2">0</b></div></button>
+    <button class="stat" data-f="new" type="button"><div class="ic"><svg class="i"><use href="#clock"/></svg></div><div><small>أحدث استعمال</small><b id="s3" style="font-size:15px;line-height:1.9">—</b></div></button>
+   </div></div>
   </div>
-</section>
-
-<main class="wrap">
-  <section class="panel">
-    <div class="views" id="views" role="tablist" aria-label="القوائم"></div>
-    <form class="tb" id="f" role="search">
-      <label class="field">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="q" type="search" inputmode="numeric" autocomplete="off" placeholder="ابحث برقم الهاتف أو رقم البطاقة" aria-label="بحث">
-        <button class="x" type="button" id="x" hidden>مسح</button><span class="kbd" aria-hidden="true">/</span>
-      </label>
-      <select class="sort" id="sort" aria-label="الترتيب">
-        <option value="list">ترتيب القائمة</option><option value="new">الأحدث استخدامًا</option>
-        <option value="old">الأقدم استخدامًا</option><option value="bal">الأعلى رصيدًا</option>
-        <option value="custom" hidden>ترتيب مخصص</option>
-      </select>
-    </form>
-    <div class="tabs" id="tabs" role="group" aria-label="تصفية حسب نوع البطاقة"></div>
-    <div class="al" id="al" data-s="idle" aria-live="polite" hidden><div class="ic" id="ic"></div><div><b id="st-t"></b><span id="st-s"></span></div></div>
-    <div class="qrow"><div class="qf" id="qf" role="group" aria-label="فلاتر سريعة"></div><div class="cnt" id="info"></div></div>
-    <div class="t" id="table"></div>
-</section>
-</main>
-
-<footer><div class="wrap"><span>حافلات القصيم · سابتكو</span><span></span></div></footer>
+ </section>
+ <main class="w"><div class="pn" id="listv">
+  <div class="tb">
+   <div class="seg" id="tabs"><button data-t="blocked" class="on"><svg class="i"><use href="#ban"/></svg>المحظورون <em id="c1"></em></button><button data-t="released"><svg class="i"><use href="#ok"/></svg>تم فك الحظر <em id="c2"></em></button></div>
+   <div class="srch"><label class="inp"><svg class="i"><use href="#srch"/></svg><input id="q" type="search" inputmode="numeric" placeholder="ابحث برقم الهاتف أو رقم البطاقة" aria-label="بحث"><span class="kb">/</span></label></div>
+   <label class="inp sel" style="height:44px"><select id="so" aria-label="الترتيب"><option value="list">ترتيب القائمة</option><option value="new">الأحدث استخدامًا</option><option value="old">الأقدم استخدامًا</option><option value="bal">الأعلى رصيدًا</option><option value="balasc">الأقل رصيدًا</option><option value="custom" hidden>ترتيب مخصص</option></select></label>
+   <label class="inp sel" style="height:44px"><select id="ks" aria-label="نوع البطاقة"><option value="all">كل الأنواع</option><optgroup label="الاشتراكات"><option value="monthly">اشتراك شهري</option><option value="weekly">اشتراك أسبوعي</option><option value="daily">اشتراك يومي</option></optgroup><optgroup label="بطاقات الخصم"><option value="student">بطاقة خصم طالب</option><option value="senior">بطاقة خصم كبار السن</option><option value="special">بطاقة خصم احتياجات خاصة</option></optgroup></select></label>
+  </div>
+  <div class="tb"><div class="seg" id="types"><button data-y="all" class="on">الكل <em id="n0">0</em></button><button data-y="sub"><svg class="i"><use href="#ticket"/></svg>اشتراكات <em id="n1">0</em></button><button data-y="disc"><svg class="i"><use href="#pct"/></svg>بطاقات الخصم <em id="n2">0</em></button></div>
+   <div class="cnt"><span id="rc"></span><button class="fchip" id="drc" type="button" hidden aria-label="إزالة فلتر التاريخ"><span></span><svg class="i"><use href="#x"/></svg></button><button class="clr" id="clr" type="button" hidden><svg class="i" style="width:16px;height:16px"><use href="#x"/></svg>مسح الفلاتر</button></div></div>
+  <div class="tw"><table><thead><tr id="th"></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="cards" id="cards"></div>
+  <div class="ft"><span id="info"></span><div class="pgs" id="pgs"></div></div>
+ </div>
+ <div id="dash" hidden></div>
+ <div class="foot">حافلات القصيم · سابتكو</div></main>
+</div>
 
 <div class="ov" id="ov"></div>
-<aside class="dr" id="dr" role="dialog" aria-label="تفاصيل البطاقة" aria-hidden="true"></aside>
+<aside class="dr" id="dr" aria-label="تفاصيل البطاقة"></aside>
+<div class="md" id="md"><div class="mb" role="dialog" aria-label="بيانات العميل">
+ <div class="mh"><h3><span class="ic sub"><svg class="i" id="mi"><use href="#plus"/></svg></span><span id="mt">إضافة عميل</span></h3><button class="x" id="mx" type="button" aria-label="إغلاق"><svg class="i"><use href="#x"/></svg></button></div>
+ <div class="mf">
+  <div class="fld"><label for="f1">رقم الهاتف</label><div class="inp" id="h1"><svg class="i"><use href="#phone"/></svg><input id="f1" dir="ltr" inputmode="numeric" placeholder="9665xxxxxxxx" maxlength="12"></div><div class="er" id="e1"></div></div>
+  <div class="fld"><label for="f2">رقم البطاقة</label><div class="inp" id="h2"><svg class="i"><use href="#card"/></svg><input id="f2" dir="ltr" inputmode="numeric" placeholder="6014 2290 0000"></div><div class="er" id="e2"></div></div>
+  <div class="fld full"><label>تصنيف البطاقة</label><div class="sg" id="ft"><button type="button" data-y="sub" class="on"><svg class="i"><use href="#ticket"/></svg>اشتراك</button><button type="button" data-y="disc"><svg class="i"><use href="#pct"/></svg>بطاقة خصم</button></div></div>
+  <div class="fld full"><label>نوع البطاقة</label><div class="kg" id="kg"></div></div>
+  <div class="fld bf"><label for="f3">الرصيد (ر.س)</label><div class="inp"><svg class="i"><use href="#wallet"/></svg><input id="f3" dir="ltr" inputmode="decimal" placeholder="0.00"></div></div>
+  <div class="fld bf"><label for="f4">تاريخ آخر استعمال</label><div class="inp"><svg class="i"><use href="#cal"/></svg><input id="f4" type="date" style="width:100%"></div></div>
+  <div class="fld full bf"><label for="f6">رابط الدليل (اختياري)</label><div class="inp"><svg class="i"><use href="#link"/></svg><input id="f6" dir="ltr" placeholder="الصق الرابط"></div></div>
+  <div class="fld rf" hidden><label for="f7">تاريخ فك الحظر</label><div class="inp"><svg class="i"><use href="#cal"/></svg><input id="f7" type="date" style="width:100%"></div></div>
+  <div class="full" id="dzw"><div class="dz"><svg class="i"><use href="#up"/></svg><span>أو ارفع ملف Excel / CSV لإضافة عدة عملاء دفعة واحدة <b style="color:var(--acc)">(في النسخة الفعلية)</b></span></div></div>
+ </div>
+ <div class="mm"><button class="btn" id="fs" type="button"><svg class="i"><use href="#ok"/></svg><span id="fst">حفظ العميل</span></button><button class="btn o" id="fc" type="button">إلغاء</button></div>
+</div></div>
+<div class="md" id="cf"><div class="mb" style="max-width:420px" role="alertdialog" aria-label="تأكيد الحذف"><div class="cfm"><div class="ic"><svg class="i" style="width:28px;height:28px"><use href="#trash"/></svg></div><h3>حذف العميل؟</h3><p id="cft"></p></div><div class="mm" style="border:0"><button class="btn dg" id="cfy" type="button" style="flex:1"><svg class="i"><use href="#trash"/></svg>حذف</button><button class="btn o" id="cfn" type="button" style="flex:1">إلغاء</button></div></div></div>
+<div class="fab" id="fab" hidden><button id="goTop" type="button" aria-label="الذهاب لأول القائمة" title="أول القائمة"><svg class="i"><use href="#top"/></svg></button><button id="goBot" type="button" aria-label="الذهاب لآخر القائمة" title="آخر القائمة"><svg class="i"><use href="#bot"/></svg></button></div>
+<div class="tip" id="tip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#ok"/></svg><span id="tm"></span><button id="undo" type="button" hidden>تراجع</button></div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="fab" id="top" type="button" aria-label="العودة للأعلى"><svg class="i"><use href="#i-up"/></svg></button>
-
-<script type="module" src="/js/data.js"></script>
-<script type="module" src="/js/app.js"></script>
-
-
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
-
