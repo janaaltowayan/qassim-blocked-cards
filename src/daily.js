@@ -13,7 +13,7 @@ async function refreshRoutes(){
  if(!isAdmin())return
  lines=Object.fromEntries(data.map(r=>[r.id,{out:r.outbound,back:r.inbound,manual:r.manual,on:r.active}]))
 }
-// جلب البطاقات المحظورة فقط وبناء فهرس للبطاقات وآخر للهاتف
+const BOTH='تحقق بالهاتف والبطاقة', PHONE='تحقق بالهاتف فقط'
 async function refreshDirectory(token){
  const index=new Map()
  for(let start=0;;start+=1000){
@@ -22,9 +22,14 @@ async function refreshDirectory(token){
   if(token!==rev||!isAdmin())return
   for(const c of data){
    const mobile=phone(String(c.phone||'')),last=c.last_used||'NULL'
-   if(c.card)index.set('C'+String(c.card).trim(),[last])
-   const old=index.get('P'+mobile)?.[0]
-   if(mobile&&(!old||old==='NULL'||(last!=='NULL'&&last>old)))index.set('P'+mobile,[last])
+   if(!mobile)continue
+   const entry=index.get(mobile)||{cards:new Map(),last:'NULL'}
+   const card=String(c.card??'').trim()
+   if(card&&card!=='-')entry.cards.set(card,last)
+   if(entry.last==='NULL'||(last!=='NULL'&&last>entry.last))entry.last=last
+   index.set(mobile,entry)
+
+
   }
   if(data.length<1000)break
  }
@@ -84,8 +89,8 @@ all.sort((x,y)=>x.t-y.t)
 const blocked=directory
 if(ticket!=rev)return
 report=rows.length?[rows,name]:null;let g=[],missing=new Set()
-for(let x of all){let hit=blocked.get('C'+x.card),ref=hit||blocked.get('P'+x.ph)
-if(ref)b.push({r:[x],last:ref[0],match:hit?'البطاقة':'الهاتف فقط'})
+for(let x of all){let ref=blocked.get(x.ph),hit=ref?.cards.has(x.card)
+if(ref)b.push({r:[x],last:hit?ref.cards.get(x.card):ref.last,match:hit?BOTH:PHONE})
 if(x.k<0||!x.bus||x.bus=='-')continue
 if(!Object.hasOwn(lines,routeOf(x))){missing.add(routeOf(x)||'غير محدد');continue}
 if(!lines[routeOf(x)].on)continue
@@ -97,16 +102,17 @@ for(const z of b){let x=z.r[0],key=x.ph?'p'+x.ph:'c'+x.card
 if(!byCustomer.has(key))byCustomer.set(key,{r:[]})
 x.match=z.match;x.last=z.last;byCustomer.get(key).r.push(x)}
 matches=[...byCustomer.values()]
-for(const z of matches){let direct=z.r.filter(x=>x.match=='البطاقة');z.last=(direct.at(-1)||z.r.at(-1)).last;z.match=direct.length==z.r.length?'البطاقة':direct.length?'بطاقة وهاتف فقط':'الهاتف فقط'}
+for(const z of matches){z.last=blocked.get(z.r[0].ph).last;z.match=z.r.every(x=>x.match===BOTH)?BOTH:PHONE}
 groups=g; $('filename').textContent=name;$('total').textContent=rows.length;$('paid').textContent=all.length;$('blocked').textContent=matches.length
-$('notice').textContent=(rows.length?'تمت المقارنة مع قائمة المحظورين الحالية. ':'')+'تتم المعالجة محليًا. '+(bad?'سجلات ناقصة مستبعدة: '+bad:'')+(dup?' • معرّفات معاملات مكررة تم تجاهلها: '+dup:'')
+$('notice').textContent=(rows.length?'تمت المقارنة مع قائمة المحظورين الحالية. ':'')+(bad?'سجلات ناقصة مستبعدة: '+bad:'')+(dup?' • معرّفات معاملات مكررة تم تجاهلها: '+dup:'')
+$('notice').hidden=!$('notice').textContent.trim()
 $('unknownR').textContent=missing.size?'مسارات خارج فحص التكرار • غير مدرجة في إدارة المسارات  '+[...missing].join('، '):''
 switchTo('repeat')}
 function elapsed(z){let days=(Date.parse(fmt(z.r.at(-1).t))-Date.parse(z.last))/86400000;return !Number.isFinite(days)?'غير متوفر':days===0?'نفس اليوم':days<0?'أسبق بـ '+(-days)+' يوم':days+' يوم'}
 const labels=['الهاتف / البطاقة','الفئة','مرات الاستخدام','آخر استخدام قبل الحظر','أحدث استخدام بالتقرير','الفترة بينهما','المطابقة','المراجعة']
 const unique=a=>[...new Set(a)].join('، ')
-function customer(z,i){let r=z.r,x=r.at(-1),exact=z.match=='البطاقة'
-return '<tr class="customer">'+['<b dir=ltr>'+esc(x.a[5]||'—')+'</b>'+[...new Set(r.map(y=>y.card))].map(c=>'<small dir=ltr>'+esc(c)+'</small>').join(''),esc(unique(r.map(y=>y.type))),'<strong class="exact">'+r.length+'</strong>',z.last=='NULL'?'غير متوفر':esc(z.last),fmt(x.t)+'<small>'+clock(x.t)+'</small>',elapsed(z),'<span class="'+(exact?'exact':'phoneOnly')+'">'+(z.match=='بطاقة وهاتف فقط'?'مطابقة جزئية':z.match)+'</span>','<button onclick="showCase('+i+')">التفاصيل</button><button class="proof" onclick="proofFor('+i+')">تحميل Excel</button>'].map((v,j)=>'<td data-label="'+labels[j]+'">'+v+'</td>').join('')+'</tr>'}
+function customer(z,i){let r=z.r,x=r.at(-1),exact=z.match===BOTH
+return '<tr class="customer">'+['<b dir=ltr>'+esc(x.a[5]||'—')+'</b>'+[...new Set(r.map(y=>y.card))].map(c=>'<small dir=ltr>'+esc(c)+'</small>').join(''),esc(unique(r.map(y=>y.type))),'<strong class="exact">'+r.length+'</strong>',z.last=='NULL'?'غير متوفر':esc(z.last),fmt(x.t)+'<small>'+clock(x.t)+'</small>',elapsed(z),'<span class="'+(exact?'exact':'phoneOnly')+'">'+esc(z.match)+'</span>','<button onclick="showCase('+i+')">التفاصيل</button><button class="proof" onclick="proofFor('+i+')">تحميل Excel</button>'].map((v,j)=>'<td data-label="'+labels[j]+'">'+v+'</td>').join('')+'</tr>'}
 function switchTo(v){view=v;$('search').value=$('kind').value='';p=0;render()}
 function render(){
 let m=view=='match',a=false,q=$('search').value.trim().toLowerCase(),f=$('kind').value
@@ -121,7 +127,7 @@ if(m){$('head').innerHTML='<tr>'+labels.map(h=>'<th>'+h+'</th>').join('')+'</tr>
 else{
 $('head').innerHTML='<tr>'+['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع',...(m?['الوقت','آخر استخدام مسجّل','المطابقة']:['أوقات الدفع','الفاصل','العمليات']),'المراجعة'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'
 $('bodyRows').innerHTML=list.slice(p*10,p*10+10).map((z,i)=>{let r=z.r,x=r[0],idx=p*10+i,delta=r.slice(1).map((y,j)=>y.t-r[j].t),min=Math.min(...delta)/1000
-return '<tr>'+['<b dir=ltr>'+esc(x.a[5]||'—')+'</b><small>'+esc([...new Set(r.map(y=>y.card))].join(' / '))+'</small>',esc([...new Set(r.map(y=>y.type))].join('، ')),esc(x.bus)+'<small>مسار '+esc(routeOf(x))+(m?'':' · الحد '+limitFor(x)+' د')+'</small>',fmt(x.t),'<span dir=ltr>'+r.slice(0,3).map(y=>clock(y.t)).join(' · ')+(r.length>3?' …':'')+'</span>',...(m?[esc(z.last),'<span class='+ (z.match=='البطاقة'?'exact':'phoneOnly')+'>'+esc(z.match)+'</span>'+'<small>'+(z.last=='NULL'?'غير معروف':fmt(x.t)>z.last?'أحدث من المسجّل':fmt(x.t)==z.last?'نفس اليوم':'أقدم من المسجّل')+'</small>']:['<span class=tag>'+(r.length>2?'الأقصر ':'')+Math.floor(min/60)+' د '+min%60+' ث</span>',r.length]),'<button onclick="showCase('+idx+')">التفاصيل</button>'+(m?'<button class="proof" onclick="proofFor('+idx+')">↓ '+(z.match=='البطاقة'?'تحميل الإثبات':'تحميل للمراجعة')+'</button>':'<button class="'+(a?'green':'red')+'" onclick="toggleCase('+idx+')">'+(a?'استرجاع':'استبعاد')+'</button>')].map((c,j)=>'<td data-label="'+['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع','أوقات الدفع','الفاصل','عدد العمليات',''][j]+'">'+c+'</td>').join('')+'</tr>'}).join('')
+return '<tr>'+['<b dir=ltr>'+esc(x.a[5]||'—')+'</b><small>'+esc([...new Set(r.map(y=>y.card))].join(' / '))+'</small>',esc([...new Set(r.map(y=>y.type))].join('، ')),esc(x.bus)+'<small>مسار '+esc(routeOf(x))+(m?'':' · الحد '+limitFor(x)+' د')+'</small>',fmt(x.t),'<span dir=ltr>'+r.slice(0,3).map(y=>clock(y.t)).join(' · ')+(r.length>3?' …':'')+'</span>',...(m?[esc(z.last),'<span class='+ (z.match===BOTH?'exact':'phoneOnly')+'>'+esc(z.match)+'</span>'+'<small>'+(z.last=='NULL'?'غير معروف':fmt(x.t)>z.last?'أحدث من المسجّل':fmt(x.t)==z.last?'نفس اليوم':'أقدم من المسجّل')+'</small>']:['<span class=tag>'+(r.length>2?'الأقصر ':'')+Math.floor(min/60)+' د '+min%60+' ث</span>',r.length]),'<button onclick="showCase('+idx+')">التفاصيل</button>'+(m?'<button class="proof" onclick="proofFor('+idx+')">↓ '+(z.match===BOTH?'تحميل الإثبات':'تحميل للمراجعة')+'</button>':'<button class="'+(a?'green':'red')+'" onclick="toggleCase('+idx+')">'+(a?'استرجاع':'استبعاد')+'</button>')].map((c,j)=>'<td data-label="'+['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع','أوقات الدفع','الفاصل','عدد العمليات',''][j]+'">'+c+'</td>').join('')+'</tr>'}).join('')
 }
 $('empty').hidden=!!n;$('empty').textContent=!+$('total').textContent?'لا يوجد تقرير مرفوع':q||f?'لا توجد نتائج للبحث':m?'لا توجد مطابقات مع القائمة المتاحة':a?'لا توجد حالات مستبعدة':'لا توجد عمليات متكررة تستوفي الشروط'}
 window.toggleCase=function toggleCase(i){list[i].out=!list[i].out;render()}
@@ -167,9 +173,9 @@ catch{if(token===rev)$('status').textContent='تعذّر تحديث المسار
 if(token===rev&&isAdmin())await run(rows,f.name)}catch(err){if(token!==rev)return;$('status').textContent='تعذرت قراءة الملف. النتائج السابقة لم تتغير. الصيغة المطلوبة لتقرير البطاقة هي xlsx.'}}
 $('save').onclick=()=>exportPayment(list,view=='match')
 window.proofFor=i=>{
-const z=list[i],x=z.r[0],exact=z.match=='البطاقة'
+const z=list[i],x=z.r[0],exact=z.match===BOTH
 const selected=[z]
-exportPayment(selected,false,(exact?'إثبات استخدام البطاقة ':'مراجعة تطابق الهاتف ')+(x.card||x.ph).slice(-4)+'.xlsx')}
+exportPayment(selected,false,(exact?BOTH:PHONE)+' '+x.ph.slice(-4)+'.xlsx')}
 // إنشاء ملف Excel من القالب في ذاكرة المتصفح
 function exportPayment(records,m,filename){
 let rows=records.flatMap(z=>z.r.map(x=>x.a)),data
