@@ -1,6 +1,6 @@
 body:not(.paying) #paymentStats,body.paying #listStats{display:none}
 #payments .tabs{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-inline-start:auto}
-#payments :is(.tabs,td,dialog) button{font:inherit;font-size:13px;font-weight:600;color:var(--acc);border:1px solid var(--line);background:var(--inpbg);border-radius:10px;padding:7px 12px;white-space:nowrap}
+#payments :is(.tabs,dialog) button{font:inherit;font-size:13px;font-weight:600;color:var(--acc);border:1px solid var(--line);background:var(--inpbg);border-radius:10px;padding:7px 12px;white-space:nowrap}
 #payments button:disabled{opacity:.45;cursor:default}#payments button:hover:not(:disabled){background:var(--mint)}
 #payments #save{background:var(--mint);color:var(--acc)}#payments .btn{display:inline-flex;align-items:center;gap:7px;width:auto;padding:8px 15px;height:41px}
 #payments .tb:first-child{border-bottom:1px solid var(--line);margin-bottom:16px}
@@ -9,7 +9,7 @@ body:not(.paying) #paymentStats,body.paying #listStats{display:none}
 #payments .scroll{overflow:auto}#payments table{display:table;width:100%;white-space:nowrap;table-layout:auto;text-align:right;border-collapse:collapse}
 #payments td,#payments th{padding:14px 12px;white-space:nowrap;text-align:right;width:auto;font-variant-numeric:tabular-nums}
 #payments th{background:var(--seg);font-weight:500;color:var(--mute);cursor:default}
-#payments td small{display:block}#payments td button{margin:2px;padding:5px 9px}
+#payments td small{display:block}
 #payments .red{color:var(--red)}#payments .tag{color:var(--amb);background:var(--goldbg);border-radius:20px;padding:4px 10px}
 #payments dialog{margin:auto;padding:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;width:min(850px,95vw);max-height:90vh}
 #payments dialog::backdrop{background:#00141999}#payments .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
@@ -18,8 +18,8 @@ body:not(.paying) #paymentStats,body.paying #listStats{display:none}
 @media(max-width:860px){.pgsw button{white-space:nowrap;font-size:12px;padding:0 3px;gap:3px}.pgsw svg{width:13px}#payments .seg{max-width:100%;overflow:auto}#payments .seg button{font-size:12px;padding:7px}#payments .tabs{margin:0}#payments .tb{padding-inline:10px}}
 @media(max-width:480px){.pgsw svg{display:none}#payments .seg button{padding:6px 5px;font-size:11.5px}#payments .tabs button{font-size:12px;padding:6px 8px}}
 
-#payments #match{color:var(--red);background:var(--redbg)}
-#payments #match.on{box-shadow:inset 0 0 0 1.5px var(--red)}
+
+
 #paymentStats .stat:has(#blocked){background:#96232d88;border-color:#ffc1c58c}
 #paymentStats .stat:has(#blocked) small{color:#ffedef}
 #payments .exact{color:var(--red);background:var(--redbg);border-radius:18px;padding:2px 10px}
@@ -30,8 +30,8 @@ body:not(.paying) #paymentStats,body.paying #listStats{display:none}
 #payments #payInfo,#payments #routeBox p{white-space:normal;line-height:1.9;color:var(--mute);font-size:14px;overflow:visible;max-width:100%}
 #payments #routeBox p{margin:10px 0}#payments #routeBox .scroll{max-height:40vh!important}
 #payments .seg{flex-wrap:wrap}#payments .seg button,#pgsw button{white-space:normal;height:auto;min-height:30px;line-height:1.5}
-#payments .seg button{justify-content:center}#payments #match.on{color:var(--red)}
-#payments .customer td{white-space:normal;min-width:95px}#payments .customer td:first-child{min-width:150px}#payments .customer td:last-child{min-width:205px}
+#payments .seg button{justify-content:center}
+#payments .customer td{white-space:normal;min-width:95px}#payments .customer td:first-child{min-width:150px}#payments .customer td:last-child{min-width:0}
 @media(max-width:680px){#pgsw button[data-v=pay] svg{display:block;flex:none}#pgsw button[data-v=pay]{flex:1.38}#payments .seg{width:100%}#payments .seg button{flex:1;font-size:12px;padding:7px 3px}#payments table.people{min-width:0;display:block}#payments table.people thead{display:none}#payments table.people tbody{display:block}#payments tr.customer{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:10px}#payments tr.customer td{display:block;min-width:0;width:auto;padding:7px;border:0;overflow-wrap:anywhere}#payments tr.customer td:before{display:block;content:attr(data-label);color:var(--mute);font-size:12px}#payments tr.customer td:last-child{grid-column:1/-1;display:flex;gap:5px;flex-wrap:wrap}#payments tr.customer td:last-child:before{display:none}}
 #payments,#payments *:not(svg):not(use){font-family:inherit}#payments :is(input,button,select,table,dialog,label,span,td,th,b,small,strong){font-family:inherit!important}
 #payments #routeBox{width:min(94vw,565px);padding:22px;max-height:82vh}#routeBox p,#payInfo{color:var(--mute);line-height:1.8;font-size:14px}#schedule{max-height:43vh;overflow:auto}.lineItem{display:grid;grid-template-columns:1fr 1.3fr 1fr auto;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}.lineItem strong{color:var(--acc)}#editor label{display:block;margin:14px 0}#editor input[type=number]{background:var(--inpbg);border:1px solid var(--line);border-radius:10px;color:inherit;width:100%;padding:9px}#unknownR:empty{display:none}#unknownR,#errR{color:var(--red)}
@@ -88,4 +88,32 @@ body:not(.paying) #paymentStats,body.paying #listStats{display:none}
 #detail .facts,#detail .raw{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px;font-size:14px}
 #detail .op.top{display:none}#detail .op{grid-template-columns:1fr 1fr 1fr;padding:12px 6px;font-size:14px;row-gap:12px}
 #detail .op b:before{content:'عملية ' }#detail .op span:nth-child(4):before{content:'الحافلة ' }#detail .op span:nth-child(5):before{content:'مسار ' }#detail .op em:before{content:'الفاصل ';font-size:12px}#detail .more{grid-column:span 3;background:var(--mint);border-radius:8px;padding:7px}
+}
+/* Use the list's heading, category, badge and action styles. */
+#payments #head th{background:var(--hov);font-size:13px;padding:14px clamp(9px,1vw,18px)}
+#head .dailyTitle{display:inline-flex;align-items:center;gap:8px}
+#head .dailyTitle svg{width:15px;height:15px;opacity:.75}
+#bodyRows tr{cursor:default}
+#bodyRows .dailyIndex{display:none}
+#bodyRows .pb+.pb{margin-inline-start:6px}
+#bodyRows .exclude{color:var(--mute)}
+#bodyRows .exclude:hover{background:var(--redbg);color:var(--red);border-color:var(--red)}
+#bodyRows .ct{white-space:normal;min-width:90px}
+#bodyRows .cpw{white-space:nowrap}
+#payments #bodyRows small{font-size:12.5px;color:var(--mute);font-weight:400}
+#payments #bodyRows td:last-child{white-space:nowrap}
+@media(min-width:961px){
+ #payments #bodyRows td{padding:13px clamp(9px,1vw,18px);font-size:15px}
+ #payments #bodyRows td:first-child,#payments #head th:first-child{position:relative;padding-inline-start:58px}
+ #bodyRows .dailyIndex,#head th:first-child:before{display:block;position:absolute;inset-inline-start:18px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:14px;font-weight:600}
+ #head th:first-child:before{content:"#"}
+ #payments #bodyRows td:last-child{width:1%}
+}
+@media(max-width:960px){
+ #payments #bodyRows tr:not(.customer) td:has(.cpw) button.cp{min-height:26px;flex:none}
+ #bodyRows .ct .ic{display:none}
+ #bodyRows .ct{min-width:0}
+ #bodyRows .pb+.pb{margin:0}
+ #payments .seg button{flex-wrap:wrap}
+ #payments #bodyRows .chip{white-space:normal}
 }

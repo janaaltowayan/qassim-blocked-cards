@@ -111,11 +111,27 @@ switchTo('repeat')}
 function elapsed(z){let days=(Date.parse(fmt(z.r.at(-1).t))-Date.parse(z.last))/86400000;return !Number.isFinite(days)?'غير متوفر':days===0?'نفس اليوم':days<0?'أسبق بـ '+(-days)+' يوم':days+' يوم'}
 const labels=['الهاتف / البطاقة','الفئة','مرات الاستخدام','آخر استخدام قبل الحظر','أحدث استخدام بالتقرير','الفترة بينهما','المطابقة','المراجعة']
 const unique=a=>[...new Set(a)].join('، ')
+
+const icon=id=>'<svg aria-hidden="true" class="i"><use href="#'+id+'"/></svg>'
+const heading=(titles,icons)=>'<tr>'+titles.map((t,i)=>'<th scope="col"><span class="dailyTitle">'+(icons[i]?icon(icons[i]):'')+t+'</span></th>').join('')+'</tr>'
+const category=rows=>{
+ const k=rows[0].k, id=['grad','elder','access','calm','sun','calw'][k]||'ticket'
+ return '<span class="ct"><span class="ic '+(k>=0&&k<3?'disc':'sub')+'">'+icon(id)+'</span>'+esc(unique(rows.map(y=>y.type)))+'</span>'
+}
+const contact=(x,rows,i)=>'<span class="dailyIndex">'+(i+1)+'</span><span class="cpw"><b class="ph2" dir="ltr">'+esc(x.a[5]||'—')+'</b>'+(x.ph?'<button class="cp" type="button" data-cp="'+esc(x.ph)+'" aria-label="نسخ رقم الهاتف">'+icon('copy')+'</button>':'')+'</span>'+[...new Set(rows.map(y=>y.card))].map(card=>'<small class="sm" dir="ltr">'+esc(card)+'</small>').join('')
+const dayLabel=d=>d.split('-').reverse().join('.')
+const actions=(i,match)=>'<button class="pb" onclick="showCase('+i+')">'+icon('eye')+'التفاصيل</button>'+(match?'<button class="pb" onclick="proofFor('+i+')">'+icon('file')+'تحميل Excel</button>':'<button class="pb exclude" onclick="toggleCase('+i+')">'+icon('x')+'استبعاد</button>')
+const repeatLabels=['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع','أوقات الدفع','الفاصل','العمليات','المراجعة']
 function customer(z,i){let r=z.r,x=r.at(-1),exact=z.match===BOTH
-return '<tr class="customer">'+['<b dir=ltr>'+esc(x.a[5]||'—')+'</b>'+[...new Set(r.map(y=>y.card))].map(c=>'<small dir=ltr>'+esc(c)+'</small>').join(''),esc(unique(r.map(y=>y.type))),'<strong class="exact">'+r.length+'</strong>',z.last=='NULL'?'غير متوفر':esc(z.last),fmt(x.t)+'<small>'+clock(x.t)+'</small>',elapsed(z),'<span class="'+(exact?'exact':'phoneOnly')+'">'+esc(z.match)+'</span>','<button onclick="showCase('+i+')">التفاصيل</button><button class="proof" onclick="proofFor('+i+')">تحميل Excel</button>'].map((v,j)=>'<td data-label="'+labels[j]+'">'+v+'</td>').join('')+'</tr>'}
+return '<tr class="customer">'+[contact(x,r,i),category(r),'<strong class="ph2">'+r.length+'</strong>',z.last=='NULL'?'غير متوفر':esc(dayLabel(z.last)),dayLabel(fmt(x.t))+'<small>'+clock(x.t)+'</small>',elapsed(z),'<span class="'+(exact?'chip c3':'chip kch sub')+'">'+esc(z.match)+'</span>',actions(i,true)].map((v,j)=>'<td data-label="'+labels[j]+'">'+v+'</td>').join('')+'</tr>'}
 function switchTo(v){view=v;$('search').value=$('kind').value='';p=0;render()}
 function render(){
 let m=view=='match',a=false,q=$('search').value.trim().toLowerCase(),f=$('kind').value
+for(const [id,symbol,total] of [['match','ban',matches.length],['repeat','clock',groups.filter(x=>!x.out).length]]){
+ const tab=$(id)
+ if(!tab.querySelector('em'))tab.innerHTML=icon(symbol)+tab.textContent+'<em></em>'
+ tab.querySelector('em').textContent=total
+}
 for(let id of ['match','repeat' ])$(id).classList.toggle('on',view==id)
 $('count').textContent=groups.filter(x=>!x.out).length
 list=(m?matches:groups.filter(x=>!!x.out==a)).filter(z=>z.r.some(x=>(!f||x.type==f)&&[x.card,x.ph,x.bus,x.a[5]].join(' ').toLowerCase().includes(q)))
@@ -123,11 +139,11 @@ let n=list.length,N=Math.max(1,Math.ceil(n/10));p=Math.min(p,N-1);$('prev').disa
 $('save').textContent='تحميل Excel';$('payInfo').textContent=m?'التحقق من استخدام العملاء المحظورين':'تكرار الدفع على الحافلة والمسار نفسيهما خلال مدة الرحلة. (يتطلب تقييم الحالة مراجعة وقت الرحلة الفعلي.)'
 $('status').textContent=n+(m?' عميل · '+list.reduce((s,z)=>s+z.r.length,0)+' استخدامات':' حالة · '+list.reduce((s,z)=>s+z.r.length,0)+' عملية')
 $('head').closest('table').classList.toggle('people',m)
-if(m){$('head').innerHTML='<tr>'+labels.map(h=>'<th>'+h+'</th>').join('')+'</tr>';$('bodyRows').innerHTML=list.slice(p*10,p*10+10).map((z,i)=>customer(z,p*10+i)).join('')}
+if(m){$('head').innerHTML=heading(labels,['phone','ticket','chart','cal','cal','clock','shield']);$('bodyRows').innerHTML=list.slice(p*10,p*10+10).map((z,i)=>customer(z,p*10+i)).join('')}
 else{
-$('head').innerHTML='<tr>'+['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع',...(m?['الوقت','آخر استخدام مسجّل','المطابقة']:['أوقات الدفع','الفاصل','العمليات']),'المراجعة'].map(h=>'<th>'+h+'</th>').join('')+'</tr>'
+$('head').innerHTML=heading(repeatLabels,['phone','ticket','card','cal','clock','clock','chart'])
 $('bodyRows').innerHTML=list.slice(p*10,p*10+10).map((z,i)=>{let r=z.r,x=r[0],idx=p*10+i,delta=r.slice(1).map((y,j)=>y.t-r[j].t),min=Math.min(...delta)/1000
-return '<tr>'+['<b dir=ltr>'+esc(x.a[5]||'—')+'</b><small>'+esc([...new Set(r.map(y=>y.card))].join(' / '))+'</small>',esc([...new Set(r.map(y=>y.type))].join('، ')),esc(x.bus)+'<small>مسار '+esc(routeOf(x))+(m?'':' · الحد '+limitFor(x)+' د')+'</small>',fmt(x.t),'<span dir=ltr>'+r.slice(0,3).map(y=>clock(y.t)).join(' · ')+(r.length>3?' …':'')+'</span>',...(m?[esc(z.last),'<span class='+ (z.match===BOTH?'exact':'phoneOnly')+'>'+esc(z.match)+'</span>'+'<small>'+(z.last=='NULL'?'غير معروف':fmt(x.t)>z.last?'أحدث من المسجّل':fmt(x.t)==z.last?'نفس اليوم':'أقدم من المسجّل')+'</small>']:['<span class=tag>'+(r.length>2?'الأقصر ':'')+Math.floor(min/60)+' د '+min%60+' ث</span>',r.length]),'<button onclick="showCase('+idx+')">التفاصيل</button>'+(m?'<button class="proof" onclick="proofFor('+idx+')">↓ '+(z.match===BOTH?'تحميل الإثبات':'تحميل للمراجعة')+'</button>':'<button class="'+(a?'green':'red')+'" onclick="toggleCase('+idx+')">'+(a?'استرجاع':'استبعاد')+'</button>')].map((c,j)=>'<td data-label="'+['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع','أوقات الدفع','الفاصل','عدد العمليات',''][j]+'">'+c+'</td>').join('')+'</tr>'}).join('')
+return '<tr>'+[contact(x,r,idx),category(r),esc(x.bus)+'<small class="sm">مسار '+esc(routeOf(x))+' · الحد '+limitFor(x)+' د</small>',dayLabel(fmt(x.t)),'<span dir=ltr>'+r.slice(0,3).map(y=>clock(y.t)).join(' · ')+(r.length>3?' …':'')+'</span>','<span class="chip kch disc">'+(r.length>2?'الأقصر ':'')+Math.floor(min/60)+' د '+min%60+' ث</span>',r.length,actions(idx,false)].map((v,j)=>'<td data-label="'+repeatLabels[j]+'">'+v+'</td>').join('')+'</tr>'}).join('')
 }
 $('empty').hidden=!!n;$('empty').textContent=!+$('total').textContent?'لا يوجد تقرير مرفوع':q||f?'لا توجد نتائج للبحث':m?'لا توجد مطابقات مع القائمة المتاحة':a?'لا توجد حالات مستبعدة':'لا توجد عمليات متكررة تستوفي الشروط'}
 window.toggleCase=function toggleCase(i){list[i].out=!list[i].out;render()}
