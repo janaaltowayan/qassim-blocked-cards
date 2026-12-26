@@ -75,7 +75,7 @@
   <div class="w">
    <div class="bt"><div class="lp"><img class="sap" src="/assets/logo-saptco-light.webp" alt="سابتكو SAPTCO"><i></i><img class="qb" src="/assets/logo-qassim-white.webp" alt="حافلات القصيم"></div>
     <div class="bt2">
-     <nav class="pgsw" id="pgsw" aria-label="الصفحات"><button type="button" data-v="list" class="on"><svg class="i"><use href="#card"/></svg>القائمة</button><button type="button" data-v="dash"><svg class="i"><use href="#chart"/></svg>لوحة المؤشرات</button></nav>
+     <nav class="pgsw" id="pgsw" aria-label="الصفحات"><button type="button" data-v="list" class="on"><svg class="i"><use href="#card"/></svg>القائمة</button><button type="button" data-v="dash"><svg class="i"><use href="#chart"/></svg>لوحة المؤشرات</button><button type="button" data-a data-v="pay"><svg class="i" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 2.6 2.6L16 13"/></svg>المتابعة اليومية</button></nav>
      <span class="role v" id="role"><i></i><span id="rt">وضع المشاهدة</span></span>
      
      <button class="gb" id="addb" type="button" data-a><svg class="i"><use href="#plus"/></svg><span>إضافة عميل</span></button>
@@ -84,7 +84,7 @@
     </div></div>
    <div class="hero"><div class="hl"><span class="eb"><svg class="i"><use href="#users"/></svg>مشروع حافلات القصيم</span><h1>منصة إدارة البطاقات المحظورة</h1>
    <p class="d">منصة مخصصة لعرض البطاقات المحظورة بسبب مخالفة سياسة الاشتراكات الخاصة بالنقل العام لمشروع القصيم</p></div>
-   <div class="st">
+   <div class="st" id="paymentStats"><div class="stat"><div class="ic"><svg class="i"><use href="#file"/></svg></div><div><small>سجلات التقرير</small><b id="total">0</b></div></div><div class="stat"><div class="ic"><svg class="i"><use href="#card"/></svg></div><div><small>عمليات الدفع</small><b id="paid">0</b></div></div><div class="stat"><div class="ic"><svg class="i"><use href="#ban"/></svg></div><div><small>استخدام العملاء المحظورين</small><b id="blocked">0</b></div></div><div class="stat"><div class="ic"><svg class="i"><use href="#clock"/></svg></div><div><small>عمليات تحتاج إلى تحقق</small><b id="count">0</b></div></div></div><div class="st" id="listStats">
     <button class="stat" data-f="all" type="button"><div class="ic"><svg class="i"><use href="#ban"/></svg></div><div><small>إجمالي المحظورين</small><b id="s0">0</b></div></button>
     <button class="stat" data-f="sub" type="button"><div class="ic"><svg class="i"><use href="#ticket"/></svg></div><div><small>اشتراكات</small><b id="s1">0</b></div></button>
     <button class="stat" data-f="disc" type="button"><div class="ic"><svg class="i"><use href="#pct"/></svg></div><div><small>بطاقات الخصم</small><b id="s2">0</b></div></button>
@@ -105,7 +105,17 @@
   <div class="cards" id="cards"></div>
   <div class="ft"><span id="info"></span><div class="pgs" id="pgs"></div></div>
  </div>
- <div id="dash" hidden></div>
+ <div id="dash" hidden></div><section id="payments" hidden data-a><div class="pn">
+<div class="tb"><label class="btn" style="cursor:pointer" for="payFile"><svg class="i"><use href="#up"/></svg>رفع تقرير البطاقة</label><input id="payFile" hidden type="file" accept=".xlsx"><span id="filename"></span><div class="tabs"><button id="clearAll">مسح الجلسة</button><button id="save">تحميل Excel</button></div></div>
+<div class="tb"><div class="seg"><button id="repeat">عمليات تحتاج إلى تحقق</button><button id="match">استخدام المحظورين</button></div>
+<div class="srch"><label class="inp"><svg class="i"><use href="#srch"/></svg><input id="search" type="search" placeholder="بحث بالهاتف أو البطاقة أو الحافلة"></label></div><label class="inp sel" style="height:44px"><select id="kind"><option value="">كل الفئات</option></select></label></div>
+<div class="tb"><button id="routeSettings" class="clr">إدارة المسارات</button><b id="unknownR"></b><span id="payInfo"></span></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="bodyRows"></tbody></table></div><div id="empty" hidden></div><div class="ft"><span id="status" role="status"></span><div class="tabs"><button id="prev">السابق</button><span id="page"></span><button id="next">التالي</button></div></div></div><div id=notice class=note></div><details class=note><summary>كيف يتم التحقق؟</summary>تُفحص عمليات PAID من نوع Validation فقط. تتم المقارنة على أساس التاريخ والوقت، ويُجمع كل تتابع لنفس الهاتف والحافلة على نفس المسار بفاصل لا يتجاوز حد المسار بين كل عمليتين متتاليتين من الفئات الست. عند غياب الهاتف يُستخدم رقم البطاقة. يتضمن التصدير جميع عمليات الحالات المعروضة بعد البحث والتصفية، بما فيها العملية الأولى. لا تُصدّر الحالات المستبعدة.<br>فحص الحظر يشمل كل الفئات. المطابقة بالبطاقة أولًا، وتُعرض مطابقة الهاتف وحده للمراجعة. آخر استخدام مسجل ليس تاريخ الحظر. تُحدّث قائمة المحظورين عند رفع التقرير. يُمسح التقرير عند إغلاق الصفحة أو إعادة تحميلها.</details><dialog id="routeBox"><div class="row"><h3>إدارة المسارات</h3><button onclick="this.closest('dialog').close()">إغلاق ×</button></div>
+<div id="catalog"><p>المدد بالدقائق. يعتمد الحد تلقائيًا على أطول رحلة مجدولة.</p><button class="btn" id="newR">＋ إضافة مسار</button>
+<div id="schedule"></div></div>
+<form id="editor" hidden><label>رقم المسار<input id="numR" required type="number" min="1" max="999999"></label>
+<label>الذهاب بالدقائق<input required id="outR" type="number" min="1"></label><label>العودة بالدقائق<input required id="backR" type="number" min="1"></label><label>حد مخصص بالدقائق<input placeholder="تلقائي" id="manualR" type="number" min="1"></label><label><input type="checkbox" id="onR"> مسار نشط</label>
+<p>تُحفظ تعديلات المسارات لجميع المشرفين. سيُعاد فحص التقرير وتُستعاد الحالات المستبعدة.</p><b id="errR"></b><button class="btn" id="commitR">حفظ</button> <button type="button" id="cancelR">إلغاء</button></form></dialog><dialog id=detail><div class=row><h3 id=titleCase></h3><button onclick="this.closest('dialog').close()">إغلاق ×</button></div><div id=contents></div></dialog></section>
  <div class="foot">حافلات القصيم · سابتكو</div></main>
 </div>
 
@@ -132,5 +142,5 @@
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="i"><use href="#ok"/></svg><span id="tm"></span><button id="undo" type="button" hidden>تراجع</button></div>
 
 <script type="module" src="/src/main.js"></script>
-</body>
+<script src="/daily-vendor.js"></script></body>
 </html>
