@@ -82,7 +82,7 @@ lines=next;draw();$('routeBox').close();if(report)run(...report)
 function run(rows,name){
 $('contents').replaceChildren();let ticket=++rev,all=[],map=new Map(),b=[],seen=new Set(),bad=0,dup=0
 for(let a of rows){if(a[3]!='PAID'||a[9]!='Validation')continue
-let [_,dt,,,card,mob,,bus,tariff,,id]=a,t=time(dt),ph=phone(mob),k=types.findIndex((v,i)=>i==2?tariff.toLowerCase().startsWith(v.toLowerCase()):v.toLowerCase()==tariff.toLowerCase())
+let [,,tripDate,,card,mob,,bus,tariff,,id]=a,t=time(tripDate),ph=phone(mob),k=types.findIndex((v,i)=>i==2?tariff.toLowerCase().startsWith(v.toLowerCase()):v.toLowerCase()==tariff.toLowerCase())
 if(!isFinite(t)||(!ph&&!card)){bad++;continue}if(id&&id!='-'&&seen.has(id)){dup++;continue}seen.add(id)
 all.push({a,t,ph,card,bus,k,type:names[k]||'أخرى'})}
 all.sort((x,y)=>x.t-y.t)
@@ -108,7 +108,7 @@ $('notice').textContent=(rows.length?'تمت المقارنة مع قائمة ا
 $('notice').hidden=!$('notice').textContent.trim()
 $('unknownR').textContent=missing.size?'مسارات خارج فحص التكرار • غير مدرجة في إدارة المسارات  '+[...missing].join('، '):''
 switchTo('repeat')}
-function elapsed(z){let days=(Date.parse(fmt(z.r.at(-1).t))-Date.parse(z.last))/86400000;return !Number.isFinite(days)?'غير متوفر':days===0?'نفس اليوم':days<0?'أسبق بـ '+(-days)+' يوم':days+' يوم'}
+function elapsed(z,x){let days=(Date.parse(fmt((x??z.r.at(-1)).t))-Date.parse(x?.last??z.last))/86400000;return !Number.isFinite(days)?'غير متوفر':days===0?'نفس اليوم':days<0?'أسبق بـ '+(-days)+' يوم':days+' يوم'}
 const labels=['الهاتف / البطاقة','الفئة','مرات الاستخدام','آخر استخدام قبل الحظر','أحدث استخدام بالتقرير','الفترة بينهما','المطابقة','المراجعة']
 const unique=a=>[...new Set(a)].join('، ')
 
@@ -121,7 +121,7 @@ const category=rows=>{
 const contact=(x,rows,i)=>'<span class="dailyIndex">'+(i+1)+'</span><span class="cpw"><b class="ph2" dir="ltr">'+esc(x.a[5]||'—')+'</b>'+(x.ph?'<button class="cp" type="button" data-cp="'+esc(x.ph)+'" aria-label="نسخ رقم الهاتف">'+icon('copy')+'</button>':'')+'</span>'+[...new Set(rows.map(y=>y.card))].map(card=>'<small class="sm" dir="ltr">'+esc(card)+'</small>').join('')
 const dayLabel=d=>d.split('-').reverse().join('.')
 const actions=(i,match)=>'<button class="pb" onclick="showCase('+i+')">'+icon('eye')+'التفاصيل</button>'+(match?'<button class="pb" onclick="proofFor('+i+')">'+icon('file')+'تحميل Excel</button>':'<button class="pb exclude" onclick="toggleCase('+i+')">'+icon('x')+'استبعاد</button>')
-const repeatLabels=['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الدفع','أوقات الدفع','الفاصل','العمليات','المراجعة']
+const repeatLabels=['الهاتف / البطاقة','الفئة','الحافلة','تاريخ الرحلة','أوقات الرحلة','الفاصل','العمليات','المراجعة']
 function customer(z,i){let r=z.r,x=r.at(-1),exact=z.match===BOTH
 return '<tr class="customer">'+[contact(x,r,i),category(r),'<strong class="ph2">'+r.length+'</strong>',z.last=='NULL'?'غير متوفر':esc(dayLabel(z.last)),dayLabel(fmt(x.t))+'<small>'+clock(x.t)+'</small>',elapsed(z),'<span class="'+(exact?'chip c3':'chip kch sub')+'">'+esc(z.match)+'</span>',actions(i,true)].map((v,j)=>'<td data-label="'+labels[j]+'">'+v+'</td>').join('')+'</tr>'}
 function switchTo(v){view=v;$('search').value=$('kind').value='';p=0;render()}
@@ -143,7 +143,7 @@ if(m){$('head').innerHTML=heading(labels,['phone','ticket','chart','cal','cal','
 else{
 $('head').innerHTML=heading(repeatLabels,['phone','ticket','card','cal','clock','clock','chart'])
 $('bodyRows').innerHTML=list.slice(p*10,p*10+10).map((z,i)=>{let r=z.r,x=r[0],idx=p*10+i,delta=r.slice(1).map((y,j)=>y.t-r[j].t),min=Math.min(...delta)/1000
-return '<tr>'+[contact(x,r,idx),category(r),esc(x.bus)+'<small class="sm">مسار '+esc(routeOf(x))+' · الحد '+limitFor(x)+' د</small>',dayLabel(fmt(x.t)),'<span dir=ltr>'+r.slice(0,3).map(y=>clock(y.t)).join(' · ')+(r.length>3?' …':'')+'</span>','<span class="chip kch disc">'+(r.length>2?'الأقصر ':'')+Math.floor(min/60)+' د '+min%60+' ث</span>',r.length,actions(idx,false)].map((v,j)=>'<td data-label="'+repeatLabels[j]+'">'+v+'</td>').join('')+'</tr>'}).join('')
+return '<tr>'+[contact(x,r,idx),category(r),esc(x.bus)+'<small class="sm">مسار '+esc(routeOf(x))+' · الحد '+limitFor(x)+' د</small>',dayLabel(fmt(x.t)),'<span dir="rtl">'+r.slice(0,3).map(y=>'<bdi dir="ltr">'+clock(y.t)+'</bdi>').join(' · ')+(r.length>3?' …':'')+'</span>','<span class="chip kch disc">'+(r.length>2?'الأقصر ':'')+Math.floor(min/60)+' د '+min%60+' ث</span>',r.length,actions(idx,false)].map((v,j)=>'<td data-label="'+repeatLabels[j]+'">'+v+'</td>').join('')+'</tr>'}).join('')
 }
 $('empty').hidden=!!n;$('empty').textContent=!+$('total').textContent?'لا يوجد تقرير مرفوع':q||f?'لا توجد نتائج للبحث':m?'لا توجد مطابقات مع القائمة المتاحة':a?'لا توجد حالات مستبعدة':'لا توجد عمليات متكررة تستوفي الشروط'}
 window.toggleCase=function toggleCase(i){list[i].out=!list[i].out;render()}
@@ -152,7 +152,7 @@ const r=list[i].r,m=view==='match'
 $('titleCase').textContent=m?'تفاصيل الاستخدام':'تفاصيل الدفع'
 const val=f=>[...new Set(r.map(f))].map(v=>'<bdi>'+esc(v||'—')+'</bdi>').join('، ')
 const gap=t=>{let a=Math.round(t/1000);return (a>=60?Math.floor(a/60)+' د ':'')+(a%60||a===0?a%60+' ث':'')}
-$('contents').innerHTML='<div class="facts">'+[['رقم الهاتف',x=>x.a[5]],['رقم البطاقة',x=>x.card],['الفئة',x=>x.type],['عدد العمليات',()=>String(r.length)]].map(([h,f])=>'<div><small>'+h+'</small><strong>'+val(f)+'</strong></div>').join('')+'</div><div class="ops"><div class="op top"><span>العملية</span><span>تاريخ الدفع</span><span>وقت الدفع</span><span>الحافلة</span><span>المسار</span><span>الفاصل</span><span></span></div>'+r.map((x,n)=>'<details><summary class="op"><b>'+(n+1)+'</b><bdi>'+fmt(x.t)+'</bdi><strong dir=ltr>'+clock(x.t)+'</strong><span>'+esc(x.bus)+'</span><span>'+esc(routeOf(x))+'</span><em>'+(n?gap(x.t-r[n-1].t):'—')+'</em><span class="more">البيانات</span></summary><div class="raw">'+(m?'<div><small>المطابقة</small>'+esc(x.match)+'</div>':'')+headers.map((h,k)=>'<div><small>'+esc(h)+'</small><bdi>'+esc(x.a[k]||'—')+'</bdi></div>').join('')+'</div></details>').join('')+'</div>'
+$('contents').innerHTML='<div class="facts">'+[['رقم الهاتف',x=>x.a[5]],['رقم البطاقة',x=>x.card],['الفئة',x=>x.type],['عدد العمليات',()=>String(r.length)]].map(([h,f])=>'<div><small>'+h+'</small><strong>'+val(f)+'</strong></div>').join('')+'</div><div class="ops"><div class="op top"><span>العملية</span><span>تاريخ الرحلة</span><span>وقت الرحلة</span><span>الحافلة</span><span>المسار</span><span>الفاصل</span><span></span></div>'+r.map((x,n)=>'<details><summary class="op"><b>'+(n+1)+'</b><bdi>'+fmt(x.t)+'</bdi><strong dir=ltr>'+clock(x.t)+'</strong><span>'+esc(x.bus)+'</span><span>'+esc(routeOf(x))+'</span><em>'+(n?gap(x.t-r[n-1].t):'—')+'</em><span class="more">البيانات</span></summary><div class="raw">'+(m?'<div><small>المطابقة</small>'+esc(x.match)+'</div>':'')+headers.map((h,k)=>'<div><small>'+esc(h)+'</small><bdi>'+esc(x.a[k]||'—')+'</bdi></div>').join('')+'</div></details>').join('')+'</div>'
 $('detail').showModal();$('detail').scrollTop=0
 }
 for(let v of ['repeat','match' ])$(v).onclick=()=>switchTo(v)
@@ -195,13 +195,15 @@ exportPayment(selected,false,(exact?BOTH:PHONE)+' '+x.ph.slice(-4)+'.xlsx')}
 // إنشاء ملف Excel من القالب في ذاكرة المتصفح
 function exportPayment(records,m,filename){
 let rows=records.flatMap(z=>z.r.map(x=>x.a)),data
-if(m||filename)rows=records.flatMap(z=>(m?[z.r.at(-1)]:z.r).map(x=>[...x.a,m?unique(z.r.map(t=>t.type)):x.type,(m?z.last:x.last)=='NULL'?'غير متوفر':(m?z.last:x.last),m?z.match:x.match,z.r.length,elapsed(z)]))
+if(m||filename)rows=records.flatMap(z=>z.r.map(x=>[
+ ...x.a,x.type,x.last==='NULL'?'غير متوفر':x.last,x.match,z.r.length,elapsed(z,x)
+]))
 {let files=fflate.unzipSync(Uint8Array.from(atob(template),c=>c.charCodeAt(0))),k='xl/worksheets/sheet1.xml',xml=fflate.strFromU8(files[k]),merge=[],cols='ADFHJMOQ RSTUVWXY'.replace(' ','')
 for(let i=2;i<=rows.length+2;i++)for(let [a,b] of ['AC','DE','FG','HI','JL','MN','OP'])merge.push('<mergeCell ref="'+a+i+':'+b+i+'"/>')
 const more=(values,i,st)=>['Z','AA','AB','AC','AD'].map((col,n)=>'<c r="'+col+i+'" s="'+st+'" t="inlineStr"><is><t>'+esc(values[n])+'</t></is></c>').join('')
-if(m||filename)xml=xml.replace('</cols>','</cols>').replace(/<col min="26"[^>]*\/>/,'').replace('</cols>','<col min="26" max="30" width="26" customWidth="1"/></cols>').replace('</row></sheetData>', '</row></sheetData>').replace(/(<row r="2"[^]*?)<\/row>/,(_,h)=>h+more(['الفئة','آخر استخدام مسجّل','المطابقة','عدد الاستخدامات','الفترة حتى أحدث استخدام'],2,7)+'</row>').replaceAll('1:25','1:30').replaceAll('Y4','AD'+(rows.length+2))
+if(m||filename)xml=xml.replace('</cols>','</cols>').replace(/<col min="26"[^>]*\/>/,'').replace('</cols>','<col min="26" max="30" width="26" customWidth="1"/></cols>').replace('</row></sheetData>', '</row></sheetData>').replace(/(<row r="2"[^]*?)<\/row>/,(_,h)=>h+more(['الفئة','آخر استخدام مسجّل','المطابقة','عدد الاستخدامات','الفترة حتى هذه الرحلة'],2,7)+'</row>').replaceAll('1:25','1:30').replaceAll('Y4','AD'+(rows.length+2))
 let lines=rows.map((r,j)=>'<row r="'+(j+3)+'" spans="1:25" ht="18.75" customHeight="1">'+Array.from('ABCDEFGHIJKLMNOPQRSTUVWXY',(c,i)=>{let n=cols.indexOf(c),t='<c r="'+c+(j+3)+'" s="'+(i<16?6:i<22?4:5)+'"';return n<0?t+'/>':t+' t="inlineStr"><is><t>'+esc(r[n])+'</t></is></c>'}).join('')+(m||filename?more(r.slice(16),j+3,4):'')+'</row>').join('')
-if(m||filename)files['xl/workbook.xml']=fflate.strToU8(fflate.strFromU8(files['xl/workbook.xml']).replaceAll('عمليات الدفع المكررة',m?'ملخص المطابقات':'عمليات الدفع'));files[k]=fflate.strToU8(xml.replaceAll('Y4','Y'+(rows.length+2)).replace('ROWS',()=>lines).replace('MERGES','<mergeCells count="'+merge.length+'">'+merge.join('')+'</mergeCells>'));if(m||filename)files[k]=fflate.strToU8(fflate.strFromU8(files[k]).replaceAll('spans="1:25"','spans="1:30"'));data=fflate.zipSync(files)}
+if(m||filename)files['xl/workbook.xml']=fflate.strToU8(fflate.strFromU8(files['xl/workbook.xml']).replaceAll('عمليات الدفع المكررة',m?'عمليات المحظورين':'عمليات الدفع'));files[k]=fflate.strToU8(xml.replaceAll('Y4','Y'+(rows.length+2)).replace('ROWS',()=>lines).replace('MERGES','<mergeCells count="'+merge.length+'">'+merge.join('')+'</mergeCells>'));if(m||filename)files[k]=fflate.strToU8(fflate.strFromU8(files[k]).replaceAll('spans="1:25"','spans="1:30"'));data=fflate.zipSync(files)}
 let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));link.download=filename||(m?'مطابقات الحظر.xlsx':'عمليات الدفع.xlsx');link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500)}
 return {clear}
 }
